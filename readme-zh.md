@@ -29,12 +29,11 @@
 *   **设备端**：使用 `aws-iot-device-sdk-python-v2`，无需修改代码逻辑，仅需指向 EMQX 地址。
 
 ```mermaid
-graph TD
-    Device[设备 (AWS IoT SDK)] -->|MQTTS (8883)| EMQX
+graph LR
+    Device -->|MQTTS| EMQX
     EMQX -->|HTTP POST /auth| Flask[Flask Backend]
     EMQX -->|HTTP POST /authorize| Flask
     Flask <-->|Read/Write| JSON[data.json]
-    User[用户] -->|Web UI| Flask
 ```
 
 ## 3. 前置条件

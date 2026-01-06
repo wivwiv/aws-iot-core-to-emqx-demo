@@ -34,12 +34,11 @@ This demo includes the following components:
 * **Device Side**: Uses the `aws-iot-device-sdk-python-v2`. No logic changes are required—the device only needs to point to the EMQX address.
 
 ```mermaid
-graph TD
-    Device[Device (AWS IoT SDK)] -->|MQTTS (8883)| EMQX
+graph LR
+    Device -->|MQTTS| EMQX
     EMQX -->|HTTP POST /auth| Flask[Flask Backend]
     EMQX -->|HTTP POST /authorize| Flask
     Flask <-->|Read/Write| JSON[data.json]
-    User[User] -->|Web UI| Flask
 
 ```
 
