@@ -1,0 +1,38 @@
+{
+  "policies": {
+    "TestPolicy": {
+      "Statement": [
+        {
+          "Action": [
+            "iot:Connect"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "*"
+          ]
+        },
+        {
+          "Action": [
+            "iot:Publish",
+            "iot:Subscribe",
+            "iot:Receive"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "test/topic"
+          ]
+        }
+      ],
+      "Version": "2012-10-17"
+    }
+  },
+  "things": [
+    {
+      "certId": "test-device-tls",
+      "policyNames": [
+        "TestPolicy"
+      ],
+      "thingName": "test-device-tls"
+    }
+  ]
+}

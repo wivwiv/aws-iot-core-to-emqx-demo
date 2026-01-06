@@ -1,0 +1,35 @@
+services:
+  emqx:
+    image: emqx/emqx:6.1.0
+    container_name: emqx
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "8084:8084"
+      - "8883:8883"
+      - "18083:18083"
+    volumes:
+      - ./config/emqx.conf:/opt/emqx/etc/emqx.conf
+      - ./certs:/opt/emqx/etc/certs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  app:
+    image: python:3.9-slim
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: sh -c "pip install -r requirements.txt && python3 app.py"
+    ports:
+      - "5050:5050"
+
+  client:
+    image: python:3.9-slim
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: tail -f /dev/null

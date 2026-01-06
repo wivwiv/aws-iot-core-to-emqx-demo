@@ -1,0 +1,4 @@
+flask
+awsiotsdk
+requests
+flask-cors
